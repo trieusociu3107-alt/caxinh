@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông Điệp Yêu Thương</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            background-color: #fddde6; /* Hồng pastel */
+            position: relative;
+        }
+
+        .flower {
+            position: absolute;
+            background-color: #ffe6f2; /* Màu cánh hoa */
+            border-radius: 50%;
+            opacity: 0;
+            animation: fall linear infinite;
+            pointer-events: none;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            text-align: center;
+            position: relative;
+            transform: scale(1);
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+        }
+
+        .container.hidden {
+            transform: scale(0);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .heart-box {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .heart-box::before,
+        .heart-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 60px;
+            height: 100px;
+            border-radius: 50px 50px 0 0;
+            background: #ff69b4; /* Màu hồng */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .heart-box::before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart-box::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .message-button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .message-button:hover {
+            background-color: #e05c9f;
+            transform: translateY(-3px);
+        }
+        
+        /* PHẦN SỬA LỖI QUAN TRỌNG */
+        .hidden-content {
+            display: none; /* Ban đầu ẩn hoàn toàn */
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 90%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .hidden-content.visible {
+            display: flex; /* Hiện ra */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden-content img {
+            max-width: 100%;
+            height: auto;
+            max-height: 50vh; /* Giới hạn chiều cao ảnh để không quá lớn */
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .hidden-content p {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 600px) {
+            .container, .hidden-content {
+                padding: 20px;
+            }
+            .heart-box {
+                width: 80px;
+                height: 72px;
+            }
+            .heart-box::before, .heart-box::after {
+                width: 48px;
+                height: 80px;
+            }
+            .heart-box::before {
+                left: 40px;
+            }
+            .message-button {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+            .hidden-content p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="heart-box" id="heart"></div>
+        <button class="message-button" id="revealButton">Nhấn vào đây đi! &hearts;</button>
+    </div>
+
+    <div class="hidden-content" id="secretMessage">
+        <img src="z6788868287608_da481f4f75622474b71856c80fe1b293.jpg" alt="Ảnh kỷ niệm">
+        <p>"Gửi chị gái yêu quý của em và cả gia đình nhỏ!
+Không mong gì hơn là chúc chị và cả nhà mình lúc nào cũng dồi dào sức khỏe, bình an và ngập tràn tiếng cười. Nhìn thấy gia đình mình hạnh phúc, anh rể yêu thương chị, các cháu ngoan ngoãn, khỏe mạnh là em cũng thấy vui lây và ấm lòng.
+Yêu thương và nhớ cả nhà mình nhiều!"</p>
+        <p>Mãi yêu &lt;3</p>
+    </div>
+
+    <script>
+        const heart = document.getElementById('heart');
+        const revealButton = document.getElementById('revealButton');
+        const mainContainer = document.getElementById('mainContainer');
+        const secretMessage = document.getElementById('secretMessage');
+
+        function revealContent() {
+            // Thêm class 'hidden' để kích hoạt animation làm mờ và thu nhỏ khung ban đầu
+            mainContainer.classList.add('hidden');
+            
+            // Đợi animation của khung ban đầu kết thúc
+            setTimeout(() => {
+                // Sau đó, ẩn hoàn toàn khung ban đầu
+                mainContainer.style.display = 'none';
+
+                // Bắt đầu hiển thị khung thông điệp
+                secretMessage.style.display = 'flex';
+                
+                // Thêm một độ trễ nhỏ để animation hiển thị được mượt mà
+                setTimeout(() => {
+                    secretMessage.classList.add('visible');
+                }, 50);
+
+            }, 500); // 500ms phải khớp với thời gian transition của .container
+        }
+
+        heart.addEventListener('click', revealContent);
+        revealButton.addEventListener('click', revealContent);
+
+        // Hiệu ứng hoa rơi (không thay đổi)
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            document.body.appendChild(flower);
+
+            const size = Math.random() * 15 + 10;
+            flower.style.width = `${size}px`;
+            flower.style.height = `${size}px`;
+            flower.style.left = `${Math.random() * 100}vw`;
+            flower.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            flower.style.animationDelay = `-${Math.random() * 5}s`;
+            flower.style.backgroundColor = `hsl(${Math.random() * 30 + 330}, 80%, 90%)`;
+
+            setTimeout(() => {
+                flower.remove();
+            }, parseFloat(flower.style.animationDuration) * 1000 + 500);
+        }
+
+        setInterval(createFlower, 300);
+    </script>
+
+</body>
+</html>
